@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - IS Student</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    /* Custom Red/Black theme */
+    .text-red-custom { color: #ff0000; }
+    .bg-red-custom { background-color: #ff0000; }
+    .hover-bg-red-custom:hover { background-color: #ff0000; }
+    .dot { color: #ff0000; }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 1s forwards; }
+    .slide-left { opacity: 0; transform: translateX(-50px); animation: slideLeft 1s forwards; }
+    .slide-right { opacity: 0; transform: translateX(50px); animation: slideRight 1s forwards; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideLeft { to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideRight { to { opacity: 1; transform: translateX(0); } }
+
+    /* Glowing effect */
+    .glow { box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000; }
+
+    /* Bounce animation */
+    .bounce { animation: bounce 2s infinite; }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    /* Portfolio hover overlay */
+    .portfolio-box:hover .overlay { opacity: 1; }
+</style>
+</head>
+<body class="bg-black text-white font-sans">
+
+<!-- NAVBAR -->
+<header class="fixed w-full z-50 bg-black bg-opacity-90 shadow-md">
+  <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+    <div class="text-2xl font-bold text-white">Portfolio<span class="dot"> JOSHUA DEV.</span></div>
+    
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6">
+      <li><a href="#home" class="text-white hover:text-red-custom font-medium">Home</a></li>
+      <li><a href="#about" class="text-white hover:text-red-custom font-medium">About</a></li>
+      <li><a href="#services" class="text-white hover:text-red-custom font-medium">Services</a></li>
+      <li><a href="#portfolio" class="text-white hover:text-red-custom font-medium">Portfolio</a></li>
+      <li><a href="#contact" class="text-white hover:text-red-custom font-medium">Contact</a></li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-btn" class="text-white focus:outline-none">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden bg-black bg-opacity-95 md:hidden">
+    <ul class="flex flex-col space-y-4 p-6 text-center">
+      <li><a href="#home" class="text-white hover:text-red-custom font-medium">Home</a></li>
+      <li><a href="#about" class="text-white hover:text-red-custom font-medium">About</a></li>
+      <li><a href="#services" class="text-white hover:text-red-custom font-medium">Services</a></li>
+      <li><a href="#portfolio" class="text-white hover:text-red-custom font-medium">Portfolio</a></li>
+      <li><a href="#contact" class="text-white hover:text-red-custom font-medium">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+</script>
+
+
+<!-- HERO SECTION -->
+<section id="home" class="flex flex-col md:flex-row items-center justify-between container mx-auto py-32 px-6">
+    <div class="md:w-1/2 space-y-6 fade-in">
+        <h2 class="text-3xl md:text-4xl font-semibold">Hello, <span class="text-red-custom">I am</span></h2>
+        <h1 class="text-5xl md:text-6xl font-bold text-red-custom glow">IS Student & Developer</h1>
+        <p class="text-gray-300 text-lg md:text-xl">
+            I develop modern applications and systems that solve real-world problems.
+            Passionate about Information Systems, databases, and creating efficient workflows.
+        </p>
+        <div class="flex space-x-4 text-2xl">
+            <a href="#" class="hover:text-red-custom transition duration-300"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-red-custom transition duration-300"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-red-custom transition duration-300"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-red-custom transition duration-300"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <div class="space-x-4 mt-4">
+            <a href="#" class="bg-red-custom text-white px-6 py-3 rounded-lg hover:bg-red-700 transition glow bounce">Download CV</a>
+            <a href="#contact" class="border border-red-custom text-red-custom px-6 py-3 rounded-lg hover:bg-red-custom hover:text-white transition glow">Contact Me</a>
+        </div>
+    </div>
+    <div class="md:w-1/2 mt-12 md:mt-0 relative slide-right">
+        <div class="absolute inset-0 rounded-full bg-red-custom opacity-20 blur-3xl"></div>
+        <img src="profile.jpg" alt="profile" class="relative rounded-lg shadow-2xl w-full max-w-sm mx-auto glow">
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="py-32 bg-gray-900">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-red-custom mb-12 text-center slide-left">About Me</h2>
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 slide-left">
+                <img src="heading.jpg" alt="About Me" class="rounded-lg shadow-2xl w-full glow">
+            </div>
+            <div class="md:w-1/2 space-y-6 slide-right">
+                <h3 class="text-3xl font-semibold">Who Am I?</h3>
+                <p class="text-gray-300 text-lg">
+                    As an Information Systems student, I focus on building scalable, efficient, and user-friendly applications and systems.
+                    I enjoy working with databases, full-stack development, and improving workflows through technology.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-red-custom mr-3"></i> Strong IS & Database Knowledge</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-red-custom mr-3"></i> Full-stack web development</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-red-custom mr-3"></i> UI/UX & Responsive Design</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-red-custom mr-3"></i> Problem-solving & Efficient Workflows</li>
+                </ul>
+                <a href="#contact" class="bg-red-custom text-white px-6 py-3 rounded-lg hover:bg-red-700 transition glow">Hire Me</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services" class="py-32 container mx-auto px-6">
+    <h2 class="text-4xl font-bold text-red-custom mb-12 text-center fade-in">My Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="bg-gray-900 p-8 rounded-lg shadow-xl hover:scale-105 transform transition duration-500 glow">
+            <i class="fa-solid fa-database text-red-custom text-4xl mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Database Management</h3>
+            <p class="text-gray-300">Designing and managing efficient databases for systems and apps.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-lg shadow-xl hover:scale-105 transform transition duration-500 glow">
+            <i class="fa-solid fa-code text-red-custom text-4xl mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Web Development</h3>
+            <p class="text-gray-300">Develop modern web applications with clean code and responsive design.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-lg shadow-xl hover:scale-105 transform transition duration-500 glow">
+            <i class="fa-solid fa-mobile text-red-custom text-4xl mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Mobile Apps</h3>
+            <p class="text-gray-300">Create cross-platform mobile apps with smooth UI/UX experiences.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section id="portfolio" class="py-32 bg-gray-900">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-red-custom mb-12 text-center fade-in">My Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="relative group overflow-hidden rounded-lg shadow-lg glow">
+                <img src="7.jpg" alt="Project One" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                    <h3 class="text-2xl font-semibold text-red-custom mb-2">Project One</h3>
+                    <p class="text-white">Web Design / Development</p>
+                </div>
+            </div>
+            <div class="relative group overflow-hidden rounded-lg shadow-lg glow">
+                <img src="4.jpg" alt="Project Two" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                    <h3 class="text-2xl font-semibold text-red-custom mb-2">Project Two</h3>
+                    <p class="text-white">Mobile App / UI UX</p>
+                </div>
+            </div>
+            <div class="relative group overflow-hidden rounded-lg shadow-lg glow">
+                <img src="3.jpg" alt="Project Three" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                    <h3 class="text-2xl font-semibold text-red-custom mb-2">Project Three</h3>
+                    <p class="text-white">Full Stack Application</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="py-32 container mx-auto px-6">
+    <h2 class="text-4xl font-bold text-red-custom mb-12 text-center fade-in">Contact Me</h2>
+    <div class="flex justify-center">
+        <form class="bg-gray-900 p-8 rounded-lg shadow-xl w-full max-w-lg flex flex-col space-y-6 glow">
+            <input type="text" placeholder="Full Name" class="p-4 rounded-lg bg-gray-800 text-white focus:outline-red-custom transition duration-300" required>
+            <input type="email" placeholder="Email Address" class="p-4 rounded-lg bg-gray-800 text-white focus:outline-red-custom transition duration-300" required>
+            <textarea placeholder="Your Message" class="p-4 rounded-lg bg-gray-800 text-white focus:outline-red-custom transition duration-300" rows="5" required></textarea>
+            <button type="submit" class="bg-red-custom text-white px-6 py-3 rounded-lg hover:bg-red-700 transition glow">Send Message</button>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>
